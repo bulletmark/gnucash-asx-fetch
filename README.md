@@ -78,17 +78,17 @@ AUR](https://aur.archlinux.org/packages/gnucash-asx-fetch/).
 
 Python 3.7 or later is required. Note [gnucash-asx-fetch is on
 PyPI](https://pypi.org/project/gnucash-asx-fetch/) so just ensure that
-[`pipx`](https://pipx.pypa.io/stable/) is installed then type the
+[`uv`](https://docs.astral.sh/uv/concepts/tools/) is installed then type the
 following:
 
 ```
-$ pipx install gnucash-asx-fetch
+$ uv tool install gnucash-asx-fetch
 ```
 
 To upgrade:
 
 ```
-$ pipx upgrade gnucash-asx-fetch
+$ uv tool upgrade gnucash-asx-fetch
 ```
 
 ## LICENSE

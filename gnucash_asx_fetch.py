@@ -1,4 +1,3 @@
-#!/usr/bin/python3
 """
 Utility to fetch and add current ASX share prices to one or more gnucash
 XML files.
@@ -57,7 +56,7 @@ def getprice(args: Namespace, path: Path, code: str) -> str | None:
         try:
             t = Ticker(code.upper() + '.AX')
         except Exception as e:
-            print(f'Error fetching {code}: {str(e)}', file=sys.stderr)
+            print(f'Error fetching {code}: {e}', file=sys.stderr)
             return None
 
         price = t.info['regularMarketPrice']
@@ -127,7 +126,7 @@ def process_file(args: Namespace, path: Path) -> bool:
         fout = open(os.devnull, 'wt')
     else:
         pathout = path.with_name(f'.{PROGNAME}-{path.name}')
-        fout = gzip.open(pathout, 'wt') if compressed else pathout.open('wt')  # type: ignore
+        fout = gzip.open(pathout, 'wt') if compressed else pathout.open('wt')
 
     changed = process(args, path, fin, fout)
 

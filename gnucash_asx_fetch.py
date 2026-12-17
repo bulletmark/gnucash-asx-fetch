@@ -12,11 +12,8 @@ import re
 import sys
 from argparse import ArgumentParser, Namespace
 from datetime import datetime
-from fractions import Fraction
 from pathlib import Path
 from typing import TextIO
-
-from yfinance import Ticker  # type: ignore
 
 PROGNAME = Path(sys.argv[0]).name
 LOCKEXT = '.LCK'
@@ -45,12 +42,15 @@ match_start = temp[0]
 match_code = temp[2]
 match_end = temp[-1]
 
-now = None
 cache = {}
 
 
 def getprice(args: Namespace, path: Path, code: str) -> str | None:
-    "Get price for given code and return template"
+    from fractions import Fraction
+
+    from yfinance import Ticker  # type: ignore
+
+    'Get price for given code and return template'
     price, pricef = cache.get(code, (None, None))
     if price is None:
         try:
@@ -66,7 +66,7 @@ def getprice(args: Namespace, path: Path, code: str) -> str | None:
     if not args.quiet:
         print(f'Fetched {code:4} @ ${price} for {path.name}')
 
-    return TEMPLATE.format(code=code, dt=now, price=pricef)
+    return TEMPLATE.format(code=code, dt=args._now, price=pricef)
 
 
 def process(args: Namespace, path: Path, fin: TextIO, fout: TextIO) -> bool:
@@ -172,7 +172,6 @@ def process_path(args: Namespace, path: Path) -> bool:
 
 def main() -> int:
     "Main code"
-    global now
     # Process command line options
     opt = ArgumentParser(description=__doc__)
     opt.add_argument(
@@ -190,7 +189,7 @@ def main() -> int:
     opt.add_argument('path', nargs='+', help='directories or files to update')
     args = opt.parse_args()
 
-    now = (
+    args._now = (
         datetime.now()
         .astimezone()
         .isoformat(sep=' ', timespec='seconds')
